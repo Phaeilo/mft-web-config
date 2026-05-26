@@ -144,6 +144,12 @@ This project is not affiliated with, endorsed by, or supported by DJ Tech
 Tools. "Midi Fighter" and "Midi Fighter Twister" are product names of DJ
 Tech Tools.
 
+Most of this was _vibe coded_ — written in fast, AI-assisted iterations
+and verified by hand against a real device rather than via a rigorous
+test suite. It works as expected in normal use, but as with any
+software it may contain bugs or inaccuracies, particularly around
+edge-case firmware behaviour or unusual `.mfs` files.
+
 **Use at your own risk.** The operations this tool performs are the same
 ones the official utility performs, over the documented SysEx protocol,
 and should all be reversible (factory reset).
