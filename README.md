@@ -1,44 +1,73 @@
 # mft-web-config
 
+> **🚧 Live demo:** _TODO — link to GitHub Pages deploy once published_
+>
+> _TODO — add screenshot (e.g. `docs/screenshot.png`)_
+
 A browser-based configuration utility for the [DJ Tech Tools **Midi Fighter
 Twister**](https://store.djtechtools.com/products/midi-fighter-twister). Runs
-entirely on the client — no install, no driver, no Windows VM — using the
-**Web MIDI API**.
+entirely in the browser: no install, no driver, no Windows VM, no native
+binary at all; using the **Web MIDI API**.
 
-Pairs with the official `.mfs` file format, so configurations round-trip with
-the Windows _Midi Fighter Utility_.
+The official _Midi Fighter Utility_ exists for Windows and macOS, but this
+project runs on **anything with a Chromium-based browser** (including Linux
+and ChromeOS), and **round-trips cleanly with the official utility's `.mfs`
+file format**, so you can move between the two without losing state.
 
 ## Features
 
-- Connect to the device over USB-MIDI / SysEx (Web MIDI).
-- Browse and edit **global settings** — system MIDI channel, side-button
-  functions, super-knob range, RGB & indicator brightness.
-- Browse and edit all **64 banked encoders** in a single dense table —
-  per-encoder MIDI channel/number/type, movement curve, indicator style,
-  active/inactive/detent color, switch action, shift channel, super-knob flag.
-- Click any color cell to open a palette picker; middle-click any cell to
-  **copy that value to all 16 encoders in the same bank**.
-- Pending-edit overlay: changes are highlighted until pushed to the device,
-  so you can review before committing.
-- Load / save `.mfs` files compatible with the official utility.
-- Live MIDI monitor showing every CC and Note the device emits — useful for
-  verifying mappings.
-- Factory-reset button (with two confirmations).
-- Auto-adapts to light and dark system color schemes.
+- **Connect over USB-MIDI (Web MIDI)** — OS-agnostic; works on Linux,
+  macOS, Windows, and ChromeOS.
+- **Edit global settings** — system MIDI channel, side-button assignments,
+  super-knob range, brightness, etc.
+- **Edit all 64 banked encoders** in a single dense table — MIDI
+  channel/number/type, colors, switch action, …
+- **Color picker** on every color cell.
+- **Middle-click any cell to copy that value to all 16 encoders in the
+  same bank** — turns a 64-knob bulk edit into a single click.
+- **Pending-edit overlay:** changes are highlighted until pushed to the
+  device, so you can review before committing.
+- **Round-trip with `.mfs` files** from the official utility — load and
+  save are byte-compatible.
+- **Live MIDI monitor** showing every CC and Note the device emits —
+  useful for verifying mappings.
+- **Factory reset.**
+- **Theming:** adapts to system light/dark mode.
+
+## Not in scope
+
+- **Firmware updates.** Firmware is flashed via Atmel DFU after rebooting
+  the device into bootloader mode — it doesn't travel over the MIDI
+  protocol. Use the official utility, or any compatible Atmel DFU tool
+  (e.g. `dfu-programmer`).
+- **Other DJTT devices.** The `.mfs` container is shared across the Midi
+  Fighter line, but the payload semantics are Twister-specific. Only the
+  Twister is supported here.
+- **Editing multiple devices at once.** One Twister at a time.
+- **Old firmware.** Only validated against the firmware shipping on the
+  author's device (~2020 onward). Much older firmwares may behave
+  differently.
+- **Replicating the official utility's look and feel.** This tool
+  deliberately prioritises a denser, faster editing surface over a
+  faithful recreation of the Windows/Mac utility.
 
 ## Browser support
 
-Requires the [Web MIDI API](https://caniuse.com/midi). At the time of writing
-that means a **Chromium-based browser** (Chrome, Edge, Brave, Opera, Arc, …)
-on macOS, Windows, Linux, or ChromeOS. Firefox and Safari do not implement
-Web MIDI.
+Requires the
+[Web MIDI API](https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API).
+At the time of writing that means **Chrome, Edge, or any Chromium-based
+browser** on macOS, Windows, Linux, or ChromeOS. Firefox and Safari do not
+implement Web MIDI.
 
-You must grant SysEx permission when the browser prompts.
+You must grant MIDI access permission when the browser prompts.
 
 ## Running it
 
-It's a static page, so any HTTP server works. Because the JS is split across
-ES modules, `file://` won't load due to CORS — you need a real server.
+**Hosted:** _TODO — link to GitHub Pages deploy once published._
+
+**Locally:** it's a static page, so any HTTP server works. Because the JS
+is split across ES modules, `file://` won't load due to CORS — you need a
+real server.
 
 ```sh
 # from inside the repo
@@ -50,9 +79,10 @@ python3 -m http.server 8000
 
 ## Usage
 
-1. Plug in the Midi Fighter Twister **directly** to USB (no hub).
+1. Plug the Midi Fighter Twister into USB.
 2. Open the page in a Chromium browser and click 🔗.
-3. The app identifies the device and auto-fetches the current configuration.
+3. The app identifies the device and auto-fetches the current
+   configuration.
 4. Edit fields. Changed values get an orange outline until you push.
 5. Click ⬆️ to write changes to the device. The device confirms by echoing
    its global settings back, and the editor clears the "modified" outlines.
@@ -65,7 +95,7 @@ python3 -m http.server 8000
 | ↩️      | Discard pending edits                         |
 | 📂      | Load a `.mfs` file (applied as pending edits) |
 | 💾      | Save current settings to a `.mfs` file        |
-| 💥      | Factory reset (asks twice)                    |
+| 💥      | Factory reset                                 |
 | 🗑️      | Clear the live MIDI monitor                   |
 
 ## Repository layout
@@ -92,24 +122,34 @@ LICENSE           MIT
 
 ## Protocol reference
 
-[`PROTOCOL.md`](PROTOCOL.md) documents the DJTT SysEx protocol and the `.mfs`
-file format in enough detail to write an independent client in any
+[`PROTOCOL.md`](PROTOCOL.md) documents the DJTT SysEx protocol and the
+`.mfs` file format in enough detail to write an independent client in any
 language. Distilled from the open-source firmware and from analysis of the
 official Windows utility.
 
 ## Acknowledgements
 
-- DJ Tech Tools for the device and the open-source firmware drop that made
-  the protocol legible.
+- **DJ Tech Tools** — for building a genuinely lovely bit of gear (the
+  Twister is the most satisfying physical controller I own) and for
+  shipping its firmware as open source, which made writing this client
+  possible.
 - The third-party [`pymft`](https://github.com/DJTechTools-Toolbox/pymft)
   library, useful as a cross-reference for sane defaults.
-- The 2018+ Windows _Midi Fighter Utility_ — `.mfs` round-trip
+- The 2018+ official _Midi Fighter Utility_ — `.mfs` round-trip
   compatibility was reverse-engineered against its outputs.
+
+## Disclaimer
+
+This project is not affiliated with, endorsed by, or supported by DJ Tech
+Tools. "Midi Fighter" and "Midi Fighter Twister" are product names of DJ
+Tech Tools.
+
+**Use at your own risk.** The operations this tool performs are the same
+ones the official utility performs, over the documented SysEx protocol,
+and should all be reversible (factory reset).
+That said, no warranty is provided: if you manage to brick or corrupt
+something using this tool, you're on your own.
 
 ## License
 
 [MIT](LICENSE).
-
-This project is not affiliated with, endorsed by, or supported by DJ Tech
-Tools. "Midi Fighter" and "Midi Fighter Twister" are trademarks of their
-respective owner.
