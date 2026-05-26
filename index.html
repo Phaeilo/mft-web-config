@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Midi Fighter Twister Config</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="color-picker-backdrop"></div>
+    <div id="color-picker-popup"></div>
+
+    <header>
+      <h1>Midi Fighter Twister</h1>
+      <div id="status-bar">
+        <span id="status">Not connected</span>
+        <span id="fw-info" class="hidden"></span>
+        <span id="op-status"></span>
+      </div>
+      <div class="spacer"></div>
+      <button id="btn-fetch" class="icon" title="Fetch current settings from device" disabled>
+        ⬇️
+      </button>
+      <button id="btn-push" class="icon" title="Send pending changes to device" disabled>⬆️</button>
+      <button id="btn-discard" class="icon" title="Discard all unsaved edits" disabled>↩️</button>
+      <button
+        id="btn-load"
+        class="icon"
+        title="Load settings from a .mfs file (applied as pending edits)"
+        disabled
+      >
+        📂
+      </button>
+      <button
+        id="btn-save"
+        class="icon"
+        title="Save current settings to a .mfs file (compatible with the official Midi Fighter Utility)"
+        disabled
+      >
+        💾
+      </button>
+      <input type="file" id="file-input" accept=".mfs" style="display: none" />
+      <button id="btn-connect" class="icon" title="Connect to Midi Fighter Twister">🔗</button>
+      <button
+        id="btn-reset"
+        class="icon"
+        title="Factory Reset: erases all settings on the device and reboots it"
+        disabled
+      >
+        💥
+      </button>
+    </header>
+
+    <main>
+      <div class="help" id="help">
+        Press 🔗 to discover and connect to a Midi Fighter Twister. Requires a Chromium-based
+        browser with Web MIDI support.
+      </div>
+
+      <section id="globals-section" class="hidden">
+        <h2>Global Settings</h2>
+        <div class="body">
+          <div class="grid" id="globals-grid"></div>
+        </div>
+      </section>
+
+      <section id="encoders-section" class="hidden">
+        <h2>
+          Encoders
+          <span class="h2-sub"
+            >- middle-click any cell to copy its value to all 16 encoders in the same bank; hover
+            over a column header for details on that setting</span
+          >
+        </h2>
+        <div id="enc-wrap">
+          <table id="enc-table">
+            <tbody id="enc-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="monitor-section">
+        <h2>
+          <span
+            >Live MIDI Monitor
+            <span class="h2-sub">- CC &amp; Note messages from the device</span></span
+          >
+          <button id="btn-monitor-clear" class="icon" title="Clear all received messages">
+            🗑️
+          </button>
+        </h2>
+        <div id="monitor-wrap" class="monitor-wrap"></div>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

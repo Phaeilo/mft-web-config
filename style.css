@@ -1,0 +1,447 @@
+:root {
+  --bg: #14141a;
+  --bg-panel: #1a1a24;
+  --bg-header: #1c1c26;
+  --bg-input: #11111a;
+  --bg-th: #22222e;
+  --bg-bank-row: #1f1f2a;
+  --border: #2a2a3a;
+  --text: #ddd;
+  --text-dim: #888;
+  --text-bright: #fff;
+  --text-heading: #ccc;
+  --text-bank: #8af;
+  --modified-color: #c89030;
+  --modified-bg: #2a200a;
+  --swatch-border: #444;
+  --accent: #4080ff;
+  --status-ok: #6fdf6f;
+  --status-err: #ff7070;
+  --btn-bg: #2a2a3a;
+  --btn-border: #3a3a4a;
+  --btn-hover: #353548;
+  --btn-primary-bg: #2a4080;
+  --btn-primary-border: #3a5a9a;
+  --btn-primary-hover: #355098;
+  --btn-danger-bg: #4a1a1a;
+  --btn-danger-border: #6a2a2a;
+  --btn-danger-hover: #5a2424;
+  --btn-danger-color: #faa;
+  --row-alt-bg: rgba(255, 255, 255, 0.025);
+  --popup-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 18px rgba(80, 130, 255, 0.12);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-panel: #ffffff;
+    --bg-header: #ffffff;
+    --bg-input: #f7f8ff;
+    --bg-th: #eef0ff;
+    --bg-bank-row: #e6eaff;
+    --border: #d4d8f4;
+    --text: #1a1a2e;
+    --text-dim: #5a5c98;
+    --text-bright: #080810;
+    --text-heading: #28287a;
+    --text-bank: #2233cc;
+    --modified-color: #a85e00;
+    --modified-bg: #fff5cc;
+    --swatch-border: #aab0d0;
+    --accent: #3355dd;
+    --status-ok: #0d6e28;
+    --status-err: #c0161a;
+    --btn-bg: #eeeffe;
+    --btn-border: #c8ccee;
+    --btn-hover: #e0e4fa;
+    --btn-primary-bg: #3355cc;
+    --btn-primary-border: #2244aa;
+    --btn-primary-hover: #2a4bbf;
+    --btn-danger-bg: #fff0f0;
+    --btn-danger-border: #f0a8a8;
+    --btn-danger-hover: #ffe4e4;
+    --btn-danger-color: #bf0e12;
+    --row-alt-bg: #f5f6ff;
+    --popup-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+  header {
+    border-bottom: 2px solid var(--accent);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font:
+    13px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ─── Header / toolbar ──────────────────────────────────────────────────── */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+}
+header h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  white-space: nowrap;
+}
+.spacer {
+  flex: 1;
+}
+
+#status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-family: ui-monospace, monospace;
+  overflow: hidden;
+  min-width: 0;
+}
+#status {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+#status.ok {
+  color: var(--status-ok);
+}
+#status.err {
+  color: var(--status-err);
+}
+#fw-info {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+#op-status {
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────────────── */
+
+button {
+  background: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--btn-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+button:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+button.icon {
+  padding: 0.3rem 0.45rem;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+button.primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: #fff;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+}
+button.danger {
+  background: var(--btn-danger-bg);
+  border-color: var(--btn-danger-border);
+  color: var(--btn-danger-color);
+}
+button.danger:hover:not(:disabled) {
+  background: var(--btn-danger-hover);
+}
+
+/* ─── Sections ──────────────────────────────────────────────────────────── */
+
+main {
+  padding: 1rem 1.2rem 2rem;
+}
+
+section {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+section h2 {
+  margin: 0;
+  padding: 0.6rem 1rem 0.6rem calc(1rem - 3px);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text-bright);
+}
+.h2-sub {
+  font-weight: 400;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+section .body {
+  padding: 0.8rem 1rem;
+}
+
+/* ─── Globals grid ──────────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.6rem 1rem;
+}
+#globals-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
+@media (max-width: 1450px) {
+  #globals-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.field label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Inputs ────────────────────────────────────────────────────────────── */
+
+input[type="number"],
+input[type="text"],
+select {
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.25rem 0.4rem;
+  font: inherit;
+  width: 100%;
+}
+input[type="number"] {
+  width: 70px;
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  transform: scale(1.1);
+}
+
+input.modified,
+select.modified {
+  outline: 1px solid var(--modified-color);
+  background: var(--modified-bg);
+}
+label.modified-cb {
+  outline: 1px solid var(--modified-color);
+  background: var(--modified-bg);
+  color: var(--modified-color);
+}
+
+/* ─── Encoder table ─────────────────────────────────────────────────────── */
+
+#enc-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+th,
+td {
+  padding: 3px 5px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-th);
+  font-weight: 600;
+  color: var(--text-heading);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tr.bank-divider td {
+  background: var(--bg-bank-row);
+  color: var(--text-bank);
+  font-weight: 600;
+  padding: 5px 8px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+}
+tr.bank-header th {
+  border-top: 2px solid var(--border);
+}
+tr.alt td {
+  background: var(--row-alt-bg);
+}
+td.idx {
+  color: var(--text-dim);
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+td input[type="number"] {
+  width: 55px;
+  padding: 1px 3px;
+  font-size: 12px;
+}
+td select {
+  padding: 1px 3px;
+  font-size: 12px;
+}
+
+/* ─── Color cells & picker ──────────────────────────────────────────────── */
+
+.color-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.color-swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--swatch-border);
+  border-radius: 3px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.color-swatch:hover {
+  border-color: var(--text);
+}
+
+#color-picker-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+#color-picker-popup {
+  display: none;
+  position: absolute;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  z-index: 1000;
+  gap: 4px;
+  box-shadow: var(--popup-shadow);
+}
+.cp-sw {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  outline: 1px solid rgba(128, 128, 128, 0.25);
+}
+.cp-sw:hover {
+  border-color: var(--text-bright);
+}
+.cp-sw.selected {
+  border-color: var(--text-bright);
+}
+
+/* ─── Misc ──────────────────────────────────────────────────────────────── */
+
+.hidden {
+  display: none;
+}
+
+.help {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  padding: 0.5rem 1.2rem;
+}
+.help code {
+  background: var(--bg-input);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--text-dim);
+}
+
+/* ─── Live MIDI monitor ─────────────────────────────────────────────────── */
+
+#monitor-section {
+  display: none;
+}
+body.connected #monitor-section {
+  display: block;
+}
+#monitor-section h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 0.8rem;
+}
+
+.monitor-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0.7rem 1rem;
+}
+.monitor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font:
+    11px/1 ui-monospace,
+    monospace;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.6s ease-out;
+}
+.monitor-chip.active {
+  border-color: var(--accent) !important;
+  transition: none !important;
+}
+.mc-label {
+  color: var(--text-dim);
+}
+.mc-val {
+  color: var(--text-bright);
+  min-width: 3ch;
+  text-align: right;
+}
