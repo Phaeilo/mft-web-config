@@ -1,8 +1,8 @@
 # mft-web-config
 
-> **🚧 Live demo:** _TODO — link to GitHub Pages deploy once published_
->
-> _TODO — add screenshot (e.g. `docs/screenshot.png`)_
+> **Live demo:** [phaeilo.github.io/mft-web-config](https://phaeilo.github.io/mft-web-config/)
+
+![Screenshot of mft-web-config showing the encoder table mid-edit](docs/screenshot.webp)
 
 A browser-based configuration utility for the [DJ Tech Tools **Midi Fighter
 Twister**](https://store.djtechtools.com/products/midi-fighter-twister). Runs
@@ -63,7 +63,7 @@ You must grant MIDI access permission when the browser prompts.
 
 ## Running it
 
-**Hosted:** _TODO — link to GitHub Pages deploy once published._
+**Hosted:** [phaeilo.github.io/mft-web-config](https://phaeilo.github.io/mft-web-config/) — runs straight from GitHub Pages.
 
 **Locally:** it's a static page, so any HTTP server works. Because the JS
 is split across ES modules, `file://` won't load due to CORS — you need a
