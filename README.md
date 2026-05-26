@@ -2,7 +2,7 @@
 
 > **Live demo:** [phaeilo.github.io/mft-web-config](https://phaeilo.github.io/mft-web-config/)
 
-![Screenshot of mft-web-config showing the encoder table mid-edit](docs/screenshot.webp)
+[![Screenshot of mft-web-config showing the encoder table mid-edit](docs/screenshot.webp)](https://phaeilo.github.io/mft-web-config/)
 
 A browser-based configuration utility for the [DJ Tech Tools **Midi Fighter
 Twister**](https://store.djtechtools.com/products/midi-fighter-twister). Runs
